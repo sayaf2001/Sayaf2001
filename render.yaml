@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: siyaf-market-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SYMBOLS
+        value: META,NVDA,TSLA,SPY,QQQ,^SPX
+      - key: INTERVAL_SECONDS
+        value: "300"
+      - key: MIN_SCORE
+        value: "7"
